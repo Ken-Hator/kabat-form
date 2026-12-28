@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אישור סגירת תקרות – קן התור</title>
+<meta name="description" content="טופס אישור קבלני משנה – אישור סגירת תקרות, קומות מרתף עד קומה ג׳">
+<meta property="og:title" content="אישור סגירת תקרות – קן התור">
+<meta property="og:description" content="טופס אישור קבלני משנה – יש למלא, לחתום ולשלוח">
+<meta property="og:image" content="https://tamirsaadon.github.io/kabat-form/tikrot/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://tamirsaadon.github.io/kabat-form/tikrot/">
+<meta property="og:type" content="website"><meta property="og:locale" content="he_IL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+/* הגדרות: לאן נשלח הטופס הממולא */
+const CONFIG = { EMAIL: "shlomi.v@ken-hator.com", PROJECT: "מכון טכנולוגי חולון" };
+</script>
+<style>
+/* VOICE: מסמך אישור הנדסי רשמי
+   IDEA: הטופס המודפס של האתר – פס כחול כהה, טבלאות, מקטעים ממוספרים
+   PICTURE: הטופס עצמו בכרטיס אחד, עמודה אחת
+   COLOUR/TYPE: כחול #1B365D, אפור-תכלת #F4F6F9, אדום #A83232 לאחריות; Heebo
+   LAYOUT: עמודה אחת עד 760px */
+:root{color-scheme:light dark;
+  --bg:light-dark(#eef1f5,#0e131a);--card:light-dark(#fff,#151c26);--ink:light-dark(#222,#e5eaf0);
+  --mut:light-dark(#555,#9aa6b4);--line:light-dark(#cfd6df,#2b3646);--navy:#1B365D;--navy2:light-dark(#1B365D,#8fb0dd);
+  --soft:light-dark(#F4F6F9,#1b2533);--warn:light-dark(#A83232,#ff9a8f);--warnbg:light-dark(#FDF3F2,#2a1a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(14px,4vw,36px) 12px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 30px rgb(0 0 0/.06)}
+.sec{padding:clamp(18px,4vw,32px);border-top:1px solid var(--line)}
+h2{font-size:20px;margin:0 0 14px;color:var(--navy2);padding-bottom:8px;border-bottom:2px solid var(--navy2)}
+p{margin:0 0 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<form class="card" id="f" novalidate>
+
+<style>
+.top{background:var(--navy);color:#fff;padding:clamp(22px,4vw,34px);text-align:center}
+.top h1{font-size:clamp(22px,4.6vw,30px);line-height:1.2;margin:0 0 6px;text-wrap:balance}
+.top p{margin:0;opacity:.85}
+</style>
+<header class="top">
+  <h1>טופס אישור קבלני משנה – אישור סגירת תקרות</h1>
+  <p>קומות מרתף עד קומה ג׳ (כולל)</p>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+label.f,.f{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+input[type=text],input[type=date]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:9px;padding:10px 12px;min-height:46px}
+input:focus-visible,.chips input:focus-visible+span{outline:3px solid color-mix(in srgb,var(--navy2) 40%,transparent);outline-offset:1px;border-color:var(--navy2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;user-select:none;background:var(--card)}
+.chips span::before{content:"";flex:none;width:18px;height:18px;border-radius:4px;border:2px solid var(--mut)}
+.chips input:checked+span{border-color:var(--navy2);background:var(--soft);font-weight:500}
+.chips input:checked+span::before{border-color:var(--navy2);background:var(--navy2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='white' stroke-width='2.4'/%3E%3C/svg%3E") center/14px no-repeat}
+.hint{font-size:13px;color:var(--mut);margin-top:4px}
+</style>
+<section class="sec">
+  <div class="grid">
+    <div><label class="f" for="project">שם הפרויקט</label><input type="text" id="project"></div>
+    <div><label class="f" for="date">תאריך</label><input type="date" id="date"></div>
+  </div>
+  <div style="margin-top:16px">
+    <div class="f">מספר קומה</div>
+    <div class="chips" id="floors"></div>
+    <div class="hint">אפשר לסמן יותר מקומה אחת</div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>1. פרטי הקבלן המאשר</h2>
+  <label class="f" for="company">שם החברה / הקבלן</label><input type="text" id="company" autocomplete="organization">
+  <div style="margin-top:16px">
+    <div class="f">תחום עבודה (מערכת)</div>
+    <div class="chips" id="trades"></div>
+  </div>
+</section>
+
+<style>
+.decl p{font-size:15.5px}
+.decl b{color:var(--navy2)}
+.warn{background:var(--warnbg);border-inline-start:4px solid var(--warn);border-radius:8px;padding:14px 16px;font-size:15.5px}
+.warn b{color:var(--warn)}
+</style>
+<section class="sec decl">
+  <h2>2. הצהרת הקבלן</h2>
+  <p>אני החתום מטה, בשם הקבלן המפורט לעיל, מצהיר ומאשר בזאת כלפי הקבלן הראשי, לגבי השטחים והקומות המסומנים לעיל, כדלקמן:</p>
+  <p><b>1. סיום עבודות מלא:</b> כלל העבודות, ההתקנות, התשתיות, התמיכות והתליות שבאחריותנו בחלל התקרה (כולל תשתית לצנרת, כבילה, תעלות, גופים שקועים וחיבורי קצה) הושלמו במלואן ובהתאם לתוכניות העבודה המאושרות (As-Made / לביצוע) ולדרישות התיאום (סופרפוזיציה).</p>
+  <p><b>2. בדיקות ותקינות:</b> כלל הבדיקות הנדרשות לפני סגירת תקרות (לרבות בדיקות לחץ, בידוד, רציפות, בדיקות אטימות/זרימה ובקרת איכות פנימית) בוצעו בהצלחה ותקינותן אושרה על ידינו. המסמכים/פרוטוקולי הבדיקה הועברו לפיקוח (או מצורפים לטופס זה).</p>
+  <p><b>3. נגישות ופתחי שירות:</b> כל הברזים, קופסאות החיבורים, משאבות, משתיקי קול, גלאים או כל רכיב הדורש גישה עתידית, תחזוקה או ביקורת סומנו בבירור ונמצאים במיקום שבו מתוכנן פתח שירות מאושר.</p>
+  <p><b>4. ניקיון וסידור:</b> חלל התקרה נוקה מפסולת, שאריות כבלים, צנרת וחומרי עבודה השייכים לנו, והצנרת/הכבילה מהודקות ומסומנות (שילוט/תגיות) כנדרש.</p>
+  <p><b>5. אישור סגירה:</b> אין לנו כל מניעה לסגירת התקרות בשטחים המסומנים, ולא נדרשת שום עבודה נוספת בתוך חלל התקרה.</p>
+  <h2 style="margin-top:22px">3. אחריות לעבודות נוספות או תיקונים לאחר הסגירה</h2>
+  <div class="warn">מוסכם ומובהר בזאת כי במידה שלאחר חתימת טופס זה וסגירת התקרות יידרש פתיחה, פירוק או תיקון של התקרות (גבס/אקוסטיות/מיוחדות) עקב עבודה חסרה, ליקוי, טעות בביצוע או תיאום לקוי שבאחריותנו – <b>מלוא העלות</b> של הפירוק, התיקון, הסגירה מחדש, שפכטל, צבע והחזרת המצב לקדמותו תחול עלינו ותקוזז מחשבוננו באופן מיידי.</div>
+</section>
+
+<style>
+.pad{position:relative;border:1.5px dashed var(--line);border-radius:10px;background:#fff;height:170px;touch-action:none}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:10px;cursor:crosshair}
+.pad .ph{position:absolute;inset:0;display:grid;place-items:center;color:#9aa3ad;pointer-events:none;font-size:15px}
+.pad.has .ph{display:none}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.lnk{background:none;border:0;color:var(--navy2);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
+.role{background:var(--soft);border-radius:9px;padding:10px 12px;min-height:46px;font-weight:500}
+</style>
+<section class="sec">
+  <h2>4. אישורים וחתימות</h2>
+  <div class="grid">
+    <div><div class="f">תפקיד</div><div class="role">נציג הקבלן המאשר</div></div>
+    <div><label class="f" for="signer">שם מלא</label><input type="text" id="signer" autocomplete="name"></div>
+    <div><label class="f" for="sdate">תאריך</label><input type="date" id="sdate"></div>
+  </div>
+  <div style="margin-top:16px">
+    <div class="f">חתימה וחותמת</div>
+    <div class="pad" id="pad"><canvas id="cv"></canvas><div class="ph">חתמו כאן באצבע</div></div>
+    <div class="row"><span class="hint">אפשר לחתום ולהוסיף את שם החברה בכתב יד</span><button type="button" class="lnk" id="clr">ניקוי חתימה</button></div>
+  </div>
+</section>
+
+<style>
+.send{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+button.go{font:inherit;font-weight:700;font-size:17px;min-height:50px;padding:10px 34px;border:0;border-radius:10px;background:var(--navy);color:#fff;cursor:pointer}
+button.go:disabled{opacity:.6;cursor:wait}
+button.go:focus-visible{outline:3px solid var(--navy2);outline-offset:3px}
+#status{font-size:15px}#status.err{color:var(--warn)}
+</style>
+<section class="sec">
+  <div class="send"><button type="submit" class="go" id="btn">שליחת הטופס</button><span id="status" role="status" aria-live="polite"></span></div>
+  <p class="hint" style="margin-top:12px">הטופס החתום יישלח כקובץ PDF למנהל הפרויקט.</p>
+</section>
+</form>
+
+<style>
+.done{display:none;text-align:center;padding:clamp(36px,8vw,70px) 24px}.done.on{display:block}
+.done svg{width:76px;height:76px;margin-bottom:12px}.done h2{border:0;color:var(--ink)}
+</style>
+<div class="card done" id="done">
+  <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" fill="#1B365D"/><path d="M24 41l11 11 22-24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h2>הטופס נשלח בהצלחה</h2>
+  <p style="color:var(--mut)">תודה. האישור החתום הועבר למנהל הפרויקט.</p>
+</div>
+</div>
+
+<script>
+{
+const FLOORS=["מרתף","קרקע","קומה א׳","קומה ב׳","קומה ג׳"];
+const TRADES=["חשמל","תקשורת","מיזוג אוויר","אינסטלציה, ספרינקלרים וכיבוי אש","גילוי עשן וכריזה"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chips=(id,arr)=>document.getElementById(id).innerHTML=arr.map(v=>`<label><input type="checkbox" value="${esc(v)}"><span>${esc(v)}</span></label>`).join("");
+chips("floors",FLOORS);chips("trades",TRADES);
+const $=id=>document.getElementById(id);
+const pad2=n=>String(n).padStart(2,"0"),t=new Date(),iso=`${t.getFullYear()}-${pad2(t.getMonth()+1)}-${pad2(t.getDate())}`;
+$("project").value=CONFIG.PROJECT;$("date").value=iso;$("sdate").value=iso;
+const val=id=>($(id).value||"").trim();
+const dmy=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);return m?`${m[3]}/${m[2]}/${m[1]}`:v};
+const checked=id=>[...document.querySelectorAll(`#${id} input:checked`)].map(i=>i.value);
+
+/* חתימה */
+const cv=$("cv"),pad=$("pad"),ctx=cv.getContext("2d");let drawing=false,has=false,last=null;
+function size(){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;const img=has?cv.toDataURL():null;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);ctx.lineWidth=2.4;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#0b1f44";if(img){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0,r.width,r.height);im.src=img}}
+const ro=new ResizeObserver(size);ro.observe(cv);
+const pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+cv.addEventListener("pointerdown",e=>{drawing=true;last=pos(e);cv.setPointerCapture(e.pointerId);ctx.beginPath();ctx.arc(last.x,last.y,1.1,0,7);ctx.fillStyle="#0b1f44";ctx.fill();has=true;pad.classList.add("has")});
+cv.addEventListener("pointermove",e=>{if(!drawing)return;const p=pos(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p});
+["pointerup","pointercancel","pointerleave"].forEach(ev=>cv.addEventListener(ev,()=>drawing=false));
+$("clr").addEventListener("click",()=>{ctx.clearRect(0,0,cv.width,cv.height);has=false;pad.classList.remove("has")});
+
+/* PDF */
+const loadScript=src=>new Promise((ok,no)=>{const x=document.createElement("script");x.src=src;x.onload=ok;x.onerror=()=>no(new Error("load "+src));document.head.appendChild(x)});
+const box=on=>`<span class="cb${on?" on":""}"></span>`;
+const PDFCSS=`.pp{width:794px;height:1123px;background:#fff;color:#222;direction:rtl;font:13.5px/1.5 Arial,"Helvetica Neue",Helvetica,sans-serif;padding:46px 56px 30px;box-sizing:border-box;overflow:hidden}
+.pp *{box-sizing:border-box}
+.ph{background:#1B365D;color:#fff;text-align:center;padding:18px 10px 16px}.ph b{display:block;font-size:20px;margin-bottom:6px}.ph span{font-size:13.5px;color:#E0E8F0}
+.pt{width:100%;border-collapse:collapse;margin-top:22px}.pt td{border:1px solid #222;padding:7px 10px;vertical-align:top}
+.cb{display:inline-block;width:11px;height:11px;border:1px solid #333;margin:0 3px 0 4px;vertical-align:-1px;position:relative}
+.cb.on::after{content:"";position:absolute;left:2px;top:-2px;width:4px;height:8px;border:solid #0b1f44;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ans{color:#0b2a6b;border-bottom:1px solid #555;padding:0 6px;display:inline-block;min-width:150px}
+.sh{color:#1B365D;font-weight:700;font-size:15.5px;border-bottom:1.5px solid #1B365D;padding-bottom:5px;margin:20px 0 9px}
+.pp p{margin:0 0 6px;font-size:12.6px}.pp p b{color:#1B365D}
+.pw{background:#FDF3F2;border-right:3px solid #A83232;padding:10px 12px;font-size:12.6px}.pw b{color:#A83232}
+.ps{width:100%;border-collapse:collapse;margin-top:6px}.ps th{background:#1B365D;color:#fff;text-align:right;padding:6px 8px;border:1px solid #1B365D;font-size:12.6px}
+.ps td{border:1px solid #222;padding:6px 8px;height:84px;vertical-align:middle;color:#0b2a6b}.ps td:first-child{color:#222;font-weight:700}
+.ps img{max-width:150px;max-height:74px;display:block}`;
+function pdfHtml(sig){
+  const fl=checked("floors"),tr=checked("trades");
+  return `<div class="pp">
+  <div class="ph"><b>טופס אישור קבלני משנה – אישור סגירת תקרות</b><span>קומות מרתף עד קומה ג' (כולל)</span></div>
+  <table class="pt"><tr><td style="width:50%"><b>שם הפרויקט :</b> <span class="ans" style="min-width:120px">${esc(val("project"))}</span></td><td><b>תאריך:</b> <span class="ans">${esc(dmy(val("date")))}</span></td></tr>
+  <tr><td colspan="2"><b>מספר קומה:</b> ${FLOORS.map(v=>`${box(fl.includes(v))}${esc(v.replace("׳","'"))}`).join(" &nbsp;| ")}</td></tr></table>
+  <div class="sh">1. פרטי הקבלן המאשר</div>
+  <table class="pt" style="margin-top:0"><tr><td><b>שם החברה / הקבלן:</b> <span class="ans" style="min-width:300px">${esc(val("company"))}</span></td></tr>
+  <tr><td><b>תחום עבודה (מערכת):</b> ${TRADES.map(v=>`${box(tr.includes(v))}${esc(v)}`).join(" &nbsp; ")}</td></tr></table>
+  <div class="sh">2. הצהרת הקבלן</div>
+  ${[...document.querySelectorAll(".decl > p")].map(p=>`<p>${p.innerHTML}</p>`).join("")}
+  <div class="sh">3. אחריות לעבודות נוספות או תיקונים לאחר הסגירה</div>
+  <div class="pw">${document.querySelector(".warn").innerHTML}</div>
+  <div class="sh">4. אישורים וחתימות</div>
+  <table class="ps"><tr><th>תפקיד</th><th>שם מלא</th><th>תאריך</th><th>חתימה וחותמת</th></tr>
+  <tr><td>נציג הקבלן המאשר</td><td>${esc(val("signer"))}</td><td>${esc(dmy(val("sdate")))}</td><td>${sig?`<img src="${sig}" alt="">`:""}</td></tr></table>
+  </div>`;
+}
+function sigImage(){
+  if(!has)return "";
+  const c=document.createElement("canvas");c.width=cv.width;c.height=cv.height;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(cv,0,0);return c.toDataURL("image/png");
+}
+async function buildPdf(){
+  if(!window.html2canvas)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+  if(!window.jspdf)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+  const host=document.createElement("div");host.style.cssText="position:fixed;left:-10000px;top:0;z-index:-1";
+  host.innerHTML=`<style>${PDFCSS}</style>`+pdfHtml(sigImage());document.body.appendChild(host);
+  await Promise.all([...host.querySelectorAll("img")].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
+  const c=await html2canvas(host.querySelector(".pp"),{scale:2,backgroundColor:"#ffffff",logging:false});
+  host.remove();
+  const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:"pt",format:"a4",compress:true});
+  pdf.addImage(c.toDataURL("image/jpeg",0.85),"JPEG",0,0,595.28,841.89);
+  return pdf.output("blob");
+}
+function postWithFile(blob){
+  const comp=val("company")||"קבלן",fl=checked("floors").join(", ");
+  const fname=`אישור סגירת תקרות - ${comp}.pdf`.replace(/[\\/:*?"<>|]/g,"");
+  const dt=new DataTransfer();dt.items.add(new File([blob],fname,{type:"application/pdf"}));
+  const fm=document.createElement("form");fm.method="POST";fm.enctype="multipart/form-data";fm.style.display="none";
+  fm.action="https://formsubmit.co/"+encodeURIComponent(CONFIG.EMAIL);
+  const add=(n,v)=>{const x=document.createElement("input");x.type="hidden";x.name=n;x.value=v;fm.appendChild(x)};
+  add("_subject",`אישור סגירת תקרות – ${comp}${fl?" – "+fl:""}`.replace(/["״׳]/g,"'"));add("_captcha","false");add("_template","box");
+  add("_next",location.href.split("#")[0].split("?")[0]+"?sent=1");
+  add("קבלן",comp);add("קומות",fl||"—");add("תחום",checked("trades").join(", ")||"—");add("חתם",val("signer")||"—");add("הודעה","הטופס החתום מצורף כקובץ PDF");
+  const fi=document.createElement("input");fi.type="file";fi.name="attachment";fi.files=dt.files;fm.appendChild(fi);
+  if(!fi.files||!fi.files.length)throw new Error("לא ניתן לצרף קובץ בדפדפן זה");
+  document.body.appendChild(fm);fm.submit();
+}
+const f=$("f"),st=$("status"),btn=$("btn");
+if(/[?&]sent=1/.test(location.search)){f.style.display="none";$("done").classList.add("on");history.replaceState(null,"",location.pathname)}
+f.addEventListener("submit",async e=>{
+  e.preventDefault();st.className="";btn.disabled=true;st.textContent="מכין קובץ PDF ושולח…";
+  try{const blob=await buildPdf();postWithFile(blob)}
+  catch(err){st.className="err";st.textContent="השליחה נכשלה, נסו שוב בעוד רגע. ("+err.message+")";btn.disabled=false}
+});
+}
+</script>
+</body>
+</html>
