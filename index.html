@@ -11,6 +11,7 @@
 /* הגדרות: כתובת המייל שאליה יגיעו הטפסים */
 const CONFIG = {
   EMAIL: "markf@ken-hator.com",
+  WEB3FORMS_KEY: "",
   COMPANY: "קן התור"
 };
 </script>
@@ -267,9 +268,10 @@ f.addEventListener("submit",async e=>{
     "שם הקבט":"מארק פרדקין – מנהל ביטחון ובקרה",
     "תאריך":"______________","חתימה":"______________"
   };
-  const url="https://formsubmit.co/ajax/"+encodeURIComponent(CONFIG.EMAIL);
+  const w3=!!CONFIG.WEB3FORMS_KEY;
+  const url=w3?"https://api.web3forms.com/submit":"https://formsubmit.co/ajax/"+encodeURIComponent(CONFIG.EMAIL);
   const clean=k=>k.replace(/[^\p{L}\p{N} –-]/gu," ").replace(/\s+/g," ").trim().slice(0,90);
-  const body={_subject:subject.replace(/["״׳]/g,""),_template:"table",_captcha:"false"};
+  const body=w3?{access_key:CONFIG.WEB3FORMS_KEY,subject:subject.replace(/["״׳]/g,""),from_name:"טופס ראיון קבט"}:{_subject:subject.replace(/["״׳]/g,""),_template:"table",_captcha:"false"};
   for(const [k,v] of Object.entries({...data,...officer})){let c=clean(k)||"שדה",i=2;while(c in body)c=clean(k)+" "+(i++);body[c]=v}
   btn.disabled=true;st.textContent="שולח…";
   try{
