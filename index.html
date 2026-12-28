@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ראיון קב״ט – עובד חדש</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+
+<script>
+/* הגדרות: כתובת המייל שאליה יגיעו הטפסים */
+const CONFIG = {
+  EMAIL: "markf@ken-hator.com",
+  COMPANY: "קן התור"
+};
+</script>
+
+<style>
+/* VOICE: רשמי, שקט, מסמך קליטה של מחלקת ביטחון
+   IDEA: טופס נייר רשמי עם חותמת – עמודה אחת רגועה
+   PICTURE: הטופס עצמו, בכרטיס לבן עם פס עליון בצבע החברה
+   COLOUR/TYPE: לבן, דיו כהה, טורקיז עמוק אחד; Heebo
+   LAYOUT: עמודה אחת עד 760px, מקטעים ממוספרים */
+:root{color-scheme:light dark;
+  --bg:light-dark(#eef2f2,#0d1416);--card:light-dark(#fff,#141d20);
+  --ink:light-dark(#14161a,#e6ecec);--mut:light-dark(#5b6670,#9aa8ad);
+  --line:light-dark(#d5dcdd,#2a373b);--acc:#0b5d63;--acc2:light-dark(#0b5d63,#4fb0b6);
+  --soft:light-dark(#e6f1f1,#16292c);--err:light-dark(#b42318,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(16px,4vw,40px) 14px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 30px rgb(0 0 0/.06)}
+.sec{padding:clamp(20px,4vw,36px);border-top:1px solid var(--line)}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+h2{font-size:21px;margin:0 0 14px;line-height:1.25}
+h3{font-size:16px;margin:18px 0 4px}
+p{margin:0 0 10px}
+.mut{color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<form class="card" id="f" novalidate>
+
+<style>
+.top{background:var(--acc);color:#fff;padding:clamp(22px,4vw,36px)}
+.top .org{font-size:14px;opacity:.85;margin-bottom:6px}
+.top p{opacity:.9;margin:0}
+</style>
+<header class="top">
+  <div class="org">מערך הביטחון · <span class="co"></span></div>
+  <h1>טופס ראיון קב״ט – עובד חדש</h1>
+  <p>יש לקרוא את דף ההנחיות, למלא את הטופס ולשלוח. הטופס יועבר ישירות לקב״ט החברה.</p>
+</header>
+
+<style>
+.rules{counter-reset:r;display:grid;gap:4px}
+.rules h3{counter-increment:r}
+.rules h3::before{content:counter(r) ". ";color:var(--acc2)}
+.rules p{font-size:15px}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:16px}
+.contact div{background:var(--soft);border-radius:10px;padding:12px 14px}
+.contact a{color:var(--ink);font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap;direction:ltr;display:inline-block}
+details.read summary{cursor:pointer;color:var(--acc2);font-weight:500;padding:6px 0}
+</style>
+<section class="sec">
+  <h2>חלק א׳ – מידע והנחיות כלליות</h2>
+  <p>במסגרת תהליך הקליטה בחברה, מובא לידיעתך מידע כללי על מערך הביטחון, תחומי אחריותו וכללי ההתנהלות הביטחונית המצופים מעובדי החברה.</p>
+  <details class="read" open>
+  <summary>הצג / הסתר את ההנחיות</summary>
+  <div class="rules">
+    <h3>תפקיד הקב״ט ודרכי הפנייה אליו</h3>
+    <p>קב״ט החברה אחראי על מערך הביטחון בחברה ובאתריה, שמירה על ביטחון העובדים ורכוש החברה ומתן מענה מקצועי בנושאי ביטחון. בכל נושא ביטחוני יש לפנות לקב״ט החברה. במקרה שלא ניתן להשיג את הקב״ט, יש ליצור קשר עם חמ״ל החברה (SLS).</p>
+    <h3>כניסה לאתרי החברה</h3>
+    <p>יש לפעול בהתאם לנהלי הכניסה וההרשאות באתרי החברה. אין לאפשר כניסת גורמים שאינם מורשים. כניסה לאתרים לאחר שעות הפעילות מחייבת תיאום ועדכון מראש בהתאם לנהלים.</p>
+    <h3>שמירה על רכוש החברה</h3>
+    <p>יש להקפיד על שמירת רכוש החברה והציוד שנמסר לעובד במסגרת תפקידו. אין להוציא ציוד או רכוש של החברה ללא אישור מתאים. משרדים, מחסנים ומכולות יינעלו כאשר אינם מאוישים, בהתאם לנהלים.</p>
+    <h3>מפתחות ואמצעי גישה</h3>
+    <p>מפתחות, קודים, שלטים ואמצעי גישה שנמסרו לעובד במסגרת תפקידו נמצאים באחריותו. אין להעבירם לאחר או לאפשר שימוש בהם ללא אישור. במקרה של אובדן אמצעי גישה או חשיפת קוד לגורם שאינו מורשה, יש לדווח לקב״ט.</p>
+    <h3>מערכות אבטחה</h3>
+    <p>אין לנתק, להזיז, לכסות או לבצע שינויים במערכות האבטחה בחברה ובאתריה ללא אישור הקב״ט.</p>
+    <h3>דיווח על אירועים חריגים</h3>
+    <p>יש לדווח ללא דיחוי על כל אירוע בעל אופי ביטחוני, לרבות גניבה או ניסיון גניבה, פריצה, הסגת גבול, נזק לרכוש, אובדן ציוד, אלימות פיזית או מילולית, איומים, אדם או רכב חשודים וחשד לפעילות פלילית. גם במקרה של ספק, יש לדווח.</p>
+    <h3>שמירה על מידע ודיסקרטיות</h3>
+    <p>אין למסור לגורמים שאינם מורשים מידע הנוגע לפעילות החברה, עובדיה, אתריה וסידורי האבטחה שלה. אין להעביר או לפרסם תמונות, מסמכים או מידע פנימי ללא אישור.</p>
+  </div>
+  </details>
+  <p style="margin-top:12px"><strong>שמירה על ביטחון החברה, עובדיה ורכושה היא חלק מאחריותו של כל עובד בחברה.</strong></p>
+  <div class="contact">
+    <div><div class="mut">קב״ט החברה</div><a href="tel:0547901279">054-7901279</a></div>
+    <div><div class="mut">חמ״ל החברה (SLS)</div><a href="tel:0523809368">052-3809368</a></div>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+label.f{display:block;font-weight:500;font-size:15px;margin-bottom:5px}
+.req::after{content:" *";color:var(--err)}
+input[type=text],input[type=date],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:9px;padding:10px 12px;min-height:44px}
+textarea{min-height:92px;resize:vertical}
+input:focus-visible,textarea:focus-visible,.opt input:focus-visible+span{outline:3px solid color-mix(in srgb,var(--acc2) 45%,transparent);outline-offset:1px;border-color:var(--acc2)}
+.bad input[type=text],.bad input[type=date],.bad textarea{border-color:var(--err)}
+.msg{color:var(--err);font-size:13px;min-height:0;margin-top:3px}
+.msg:empty{display:none}
+</style>
+<section class="sec">
+  <h2>חלק ב׳ – פרטי העובד</h2>
+  <div class="grid">
+    <div class="fld"><label class="f req" for="name">שם העובד</label><input type="text" id="name" name="שם העובד" required autocomplete="name"><div class="msg"></div></div>
+    <div class="fld"><label class="f req" for="tz">תעודת זהות</label><input type="text" id="tz" name="תעודת זהות" required inputmode="numeric" maxlength="9" data-tz><div class="msg"></div></div>
+    <div class="fld"><label class="f req" for="role">תפקיד</label><input type="text" id="role" name="תפקיד" required><div class="msg"></div></div>
+    <div class="fld"><label class="f req" for="dept">מחלקה / אתר</label><input type="text" id="dept" name="מחלקה / אתר" required><div class="msg"></div></div>
+    <div class="fld"><label class="f req" for="mgr">מנהל ישיר</label><input type="text" id="mgr" name="מנהל ישיר" required><div class="msg"></div></div>
+    <div class="fld"><label class="f req" for="start">תאריך תחילת עבודה</label><input type="date" id="start" name="תאריך תחילת עבודה" required><div class="msg"></div></div>
+    <div class="fld"><label class="f req" for="idate">תאריך הריאיון</label><input type="date" id="idate" name="תאריך הריאיון" required><div class="msg"></div></div>
+  </div>
+</section>
+
+<style>
+.q{padding:16px 0;border-bottom:1px dashed var(--line)}
+.q:last-child{border-bottom:0}
+.q>label.f,.q>.f{display:flex;gap:8px}
+.num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--acc2);font-weight:700;font-size:14px;display:grid;place-items:center;margin-top:1px}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 4px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0}
+.opt span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;user-select:none}
+.opt span::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--mut)}
+.opt input:checked+span{border-color:var(--acc2);background:var(--soft);font-weight:500}
+.opt input:checked+span::before{border-color:var(--acc2);background:radial-gradient(var(--acc2) 45%,transparent 50%)}
+.bad .opt span{border-color:var(--err)}
+.more{display:none;margin-top:8px}
+.more.on{display:block}
+</style>
+<section class="sec">
+  <h2>חלק ג׳ – שאלות הראיון</h2>
+  <div id="qs"></div>
+</section>
+
+<style>
+.chk{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--acc)}
+.bad .chk{border-color:var(--err)}
+.send{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:20px}
+button{font:inherit;font-weight:700;font-size:17px;min-height:48px;padding:10px 32px;border:0;border-radius:10px;background:var(--acc);color:#fff;cursor:pointer}
+button:hover{filter:brightness(1.1)}
+button:disabled{opacity:.6;cursor:wait}
+button:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
+#status{font-size:15px}
+#status.err{color:var(--err)}
+</style>
+<section class="sec">
+  <h2>חלק ד׳ – הצהרה ושליחה</h2>
+  <div class="fld" id="declF">
+    <label class="chk"><input type="checkbox" id="decl" name="הצהרה" value="אושר">
+      <span>קראתי והבנתי את ההנחיות בחלק א׳, ואני מצהיר/ה כי התשובות שמסרתי בטופס זה נכונות ומלאות.</span></label>
+    <div class="msg"></div>
+  </div>
+  <div class="send">
+    <button type="submit" id="btn">שליחת הטופס</button>
+    <span id="status" role="status" aria-live="polite"></span>
+  </div>
+  <p class="mut" style="margin-top:22px">מארק פרדקין · מנהל ביטחון ובקרה ״<span class="co"></span>״</p>
+</section>
+</form>
+
+<style>
+.done{display:none;text-align:center;padding:clamp(36px,8vw,70px) 24px}
+.done.on{display:block}
+.done svg{width:76px;height:76px;margin-bottom:14px}
+</style>
+<div class="card done" id="done">
+  <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" fill="#0b5d63"/><path d="M24 41l11 11 22-24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h2>הטופס נשלח בהצלחה</h2>
+  <p class="mut">תודה. הטופס הועבר לקב״ט החברה.</p>
+  <p class="mut">בכל נושא ביטחוני: קב״ט 054-7901279 · חמ״ל 052-3809368</p>
+</div>
+</div>
+
+<script>
+{
+const Q=[
+ {t:"ספר בקצרה על עצמך ועל הרקע המקצועי שלך.",k:"text"},
+ {t:"היכן עבדת לפני הצטרפותך לחברה, מה היה תפקידך וכמה זמן עבדת בתחום?",k:"text"},
+ {t:"מדוע עזבת את מקום העבודה הקודם?",k:"text"},
+ {t:"האם עבודתך צפויה להתבצע באתר קבוע או במספר אתרים?",k:"text"},
+ {t:"במסגרת תפקידך, האם תהיה לך אחריות או גישה לציוד רגיש, מחסנים או מידע רגיש?",k:"yn"},
+ {t:"האם אתה מכיר עובדים או מנהלים בחברה מתקופת עבודה קודמת או באופן אישי?",k:"yn"},
+ {t:"האם במהלך עבודתך במקום עבודה קודם היו אירועים חריגים או שליליים שהיית מעורב בהם או שנדרשת לתת לגביהם הסבר?",k:"yn"},
+ {t:"האם קיים כיום נושא כלשהו שעלול להשפיע על עבודתך, על הגישה שלך לאתרי החברה או על היכולת שלך לעמוד בנהלי החברה?",k:"yn"},
+ {t:"במידת הצורך ובהתאם לנהלי החברה, האם תהיה מוכן לעבור בדיקת פוליגרף?",k:"yesno"},
+ {t:"האם יש נושא נוסף שלדעתך נכון שנדע במסגרת הקליטה שלך לחברה?",k:"text",opt:true}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const radio=(nm,v)=>`<label class="opt"><input type="radio" name="${esc(nm)}" value="${v}"><span>${v}</span></label>`;
+const block=(q,i,prefix,req)=>{
+  const id="q"+prefix+i, nm=prefix?q.t:`${i+1}. ${q.t}`;
+  const n=prefix?"":`<span class="num">${i+1}</span>`;
+  if(q.k==="text")return `<div class="q fld"><label class="f ${req&&!q.opt?"req":""}" for="${id}">${n}<span>${esc(q.t)}</span></label><textarea id="${id}" name="${esc(nm)}" ${req&&!q.opt?"required":""}></textarea><div class="msg"></div></div>`;
+  const yes=q.k==="yesno"?radio(nm,"כן")+radio(nm,"לא"):radio(nm,"לא")+radio(nm,"כן");
+  const more=q.k==="yn"?`<div class="more"><label class="f req" for="${id}">פרט:</label><textarea id="${id}" name="${esc(nm)} – פירוט"></textarea></div>`:"";
+  return `<div class="q fld" data-yn="${q.k==="yn"?1:0}" data-req="${req?1:0}"><div class="f ${req?"req":""}">${n}<span>${esc(q.t)}</span></div><div class="opts">${yes}</div>${more}<div class="msg"></div></div>`;
+};
+document.getElementById("qs").innerHTML=Q.map((q,i)=>block(q,i,"",true)).join("");
+document.querySelectorAll(".co").forEach(e=>e.textContent=CONFIG.COMPANY);
+
+const today=new Date(),pad=n=>String(n).padStart(2,"0");
+document.getElementById("idate").value=`${today.getFullYear()}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`;
+
+const f=document.getElementById("f");
+f.addEventListener("change",e=>{
+  const q=e.target.closest(".q[data-yn='1']");
+  if(q&&e.target.type==="radio"){const m=q.querySelector(".more"),on=e.target.value==="כן";m.classList.toggle("on",on);if(on)m.querySelector("textarea").focus()}
+  const fld=e.target.closest(".fld");if(fld){fld.classList.remove("bad");fld.querySelector(".msg").textContent=""}
+});
+f.addEventListener("input",e=>{const fld=e.target.closest(".fld");if(fld&&fld.classList.contains("bad")){fld.classList.remove("bad");fld.querySelector(".msg").textContent=""}});
+document.getElementById("tz").addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,9)});
+
+const validTz=v=>{if(!/^\d{5,9}$/.test(v))return false;v=v.padStart(9,"0");let s=0;for(let i=0;i<9;i++){let d=+v[i]*((i%2)+1);s+=d>9?d-9:d}return s%10===0};
+
+function validate(){
+  let first=null;
+  const fail=(fld,txt)=>{fld.classList.add("bad");fld.querySelector(".msg").textContent=txt;if(!first)first=fld};
+  f.querySelectorAll(".fld").forEach(fld=>{fld.classList.remove("bad");const m=fld.querySelector(".msg");if(m)m.textContent=""});
+  f.querySelectorAll("input[required],textarea[required]").forEach(el=>{
+    const fld=el.closest(".fld");
+    if(!el.value.trim())fail(fld,"שדה חובה");
+    else if(el.dataset.tz!==undefined&&!validTz(el.value))fail(fld,"מספר תעודת זהות אינו תקין");
+  });
+  f.querySelectorAll(".q[data-req='1'], .q[data-yn='1']").forEach(q=>{
+    const ch=q.querySelector("input[type=radio]:checked");
+    if(q.dataset.req==="1"&&!ch)return fail(q,"יש לבחור תשובה");
+    if(ch&&ch.value==="כן"&&q.dataset.yn==="1"&&!q.querySelector(".more textarea").value.trim())fail(q,"יש לפרט");
+  });
+  if(!document.getElementById("decl").checked)fail(document.getElementById("declF"),"יש לאשר את ההצהרה לפני השליחה");
+  if(first){first.scrollIntoView({behavior:"smooth",block:"center"});const el=first.querySelector("input,textarea");if(el)setTimeout(()=>el.focus({preventScroll:true}),350)}
+  return !first;
+}
+
+function collect(){
+  const data={};
+  f.querySelectorAll("input,textarea").forEach(el=>{
+    if(!el.name)return;
+    if(el.type==="radio"&&!el.checked)return;
+    if(el.type==="checkbox"){data[el.name]=el.checked?"אושר":"לא אושר";return}
+    if(el.closest(".more")&&!el.closest(".more").classList.contains("on"))return;
+    data[el.name]=el.value.trim()||"—";
+  });
+  return data;
+}
+
+const st=document.getElementById("status"),btn=document.getElementById("btn");
+f.addEventListener("submit",async e=>{
+  e.preventDefault();
+  st.textContent="";st.className="";
+  if(!validate())return;
+  const data=collect(),who=data["שם העובד"]||"";
+  const subject=`ראיון קב״ט – עובד חדש: ${who}`;
+  if(!CONFIG.EMAIL){st.className="err";st.textContent="הטופס עדיין לא חובר לכתובת מייל. יש לפנות לקב״ט החברה.";return}
+  const L="_____________________________________________";
+  const officer={
+    "════ הערות הקב״ט (למילוי בכתב יד) ════":"",
+    "נדרש טיפול / המשך בירור":"☐ לא          ☐ כן",
+    "פירוט":L,"פירוט (המשך)":L,"הערות נוספות":L,"הערות נוספות (המשך)":L,
+    "שם הקב״ט":"מארק פרדקין – מנהל ביטחון ובקרה",
+    "תאריך":"______________","חתימה":"______________"
+  };
+  const url="https://formsubmit.co/ajax/"+encodeURIComponent(CONFIG.EMAIL);
+  const body={_subject:subject,_template:"table",_captcha:"false",...data,...officer};
+  btn.disabled=true;st.textContent="שולח…";
+  try{
+    const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});
+    const j=await r.json().catch(()=>({}));
+    const ok=r.ok&&(j.success===true||j.success==="true");
+    if(!ok)throw new Error(j.message||("HTTP "+r.status));
+    f.style.display="none";document.getElementById("done").classList.add("on");window.scrollTo({top:0,behavior:"smooth"});
+  }catch(err){
+    st.className="err";st.textContent="השליחה נכשלה. בדקו את החיבור לאינטרנט ונסו שוב. ("+err.message+")";
+    btn.disabled=false;
+  }
+});
+}
+</script>
+</body>
+</html>
