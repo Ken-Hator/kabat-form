@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הפעלת טופס סגירת תקרות</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f5,#0e131a);--card:light-dark(#fff,#151c26);--ink:light-dark(#222,#e5eaf0);--mut:light-dark(#555,#9aa6b4)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Arial,sans-serif;display:grid;place-items:center;min-height:100vh;padding:16px}
+.c{background:var(--card);border-radius:14px;padding:28px;max-width:460px;width:100%;text-align:center;box-shadow:0 8px 30px rgb(0 0 0/.08)}
+h1{font-size:22px;margin:0 0 10px}
+p{color:var(--mut);margin:0 0 18px}
+button{font:inherit;font-weight:700;min-height:50px;padding:10px 30px;border:0;border-radius:10px;background:#1B365D;color:#fff;cursor:pointer}
+button:disabled{opacity:.6}
+button:focus-visible{outline:3px solid #8fb0dd;outline-offset:3px}
+#s{margin-top:16px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="c">
+  <h1>הפעלת טופס סגירת תקרות</h1>
+  <p>לחיצה על הכפתור שולחת לשלומי (shlomiv@ken-hator.com) בקשת אישור חד־פעמית מ-FormSubmit.</p>
+  <button id="b" type="button">שליחת בקשת אישור</button>
+  <div id="s" role="status" aria-live="polite"></div>
+</div>
+<script>
+{
+const b=document.getElementById("b"),s=document.getElementById("s");
+b.addEventListener("click",async()=>{
+  b.disabled=true;s.textContent="שולח…";
+  try{
+    const r=await fetch("https://formsubmit.co/ajax/shlomiv@ken-hator.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"הפעלת טופס סגירת תקרות",הודעה:"בדיקת חיבור לטופס אישור סגירת תקרות"})});
+    const j=await r.json().catch(()=>({}));
+    const msg=String(j.message||"");
+    if(/activat/i.test(msg))s.textContent="נשלח. לשלומי יגיע מייל עם הכפתור Activate Form – ללחוץ עליו (לבדוק גם בספאם).";
+    else if(r.ok&&(j.success===true||j.success==="true"))s.textContent="הטופס כבר מופעל ✓ – שלומי אמור לקבל מייל בדיקה.";
+    else s.textContent="FormSubmit לא הגיב כרגע ("+(msg||("HTTP "+r.status))+"). נסו שוב בעוד כמה דקות.";
+  }catch(e){s.textContent="FormSubmit לא זמין כרגע. נסו שוב בעוד כמה דקות."}
+  b.disabled=false;
+});
+}
+</script>
+</body>
+</html>
