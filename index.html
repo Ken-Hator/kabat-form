@@ -243,7 +243,7 @@ function collect(){
   const data={};
   f.querySelectorAll("input,textarea").forEach(el=>{
     if(!el.name)return;
-    if(el.type==="radio"&&!el.checked)return;
+    if(el.type==="radio"){const g=f.querySelector(`input[type=radio][name="${CSS.escape(el.name)}"]:checked`);if(!(el.name in data))data[el.name]=g?g.value:"—";return}
     if(el.type==="checkbox"){data[el.name]=el.checked?"אושר":"לא אושר";return}
     if(el.closest(".more")&&!el.closest(".more").classList.contains("on"))return;
     data[el.name]=el.value.trim()||"—";
@@ -261,14 +261,16 @@ f.addEventListener("submit",async e=>{
   if(!CONFIG.EMAIL){st.className="err";st.textContent="הטופס עדיין לא חובר לכתובת מייל. יש לפנות לקב״ט החברה.";return}
   const L="_____________________________________________";
   const officer={
-    "════ הערות הקב״ט (למילוי בכתב יד) ════":"",
+    "הערות הקבט – למילוי בכתב יד":"––––––––––",
     "נדרש טיפול / המשך בירור":"☐ לא          ☐ כן",
     "פירוט":L,"פירוט (המשך)":L,"הערות נוספות":L,"הערות נוספות (המשך)":L,
-    "שם הקב״ט":"מארק פרדקין – מנהל ביטחון ובקרה",
+    "שם הקבט":"מארק פרדקין – מנהל ביטחון ובקרה",
     "תאריך":"______________","חתימה":"______________"
   };
   const url="https://formsubmit.co/ajax/"+encodeURIComponent(CONFIG.EMAIL);
-  const body={_subject:subject,_template:"table",_captcha:"false",...data,...officer};
+  const clean=k=>k.replace(/[^\p{L}\p{N} –-]/gu," ").replace(/\s+/g," ").trim().slice(0,90);
+  const body={_subject:subject.replace(/["״׳]/g,""),_template:"table",_captcha:"false"};
+  for(const [k,v] of Object.entries({...data,...officer})){let c=clean(k)||"שדה",i=2;while(c in body)c=clean(k)+" "+(i++);body[c]=v}
   btn.disabled=true;st.textContent="שולח…";
   try{
     const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});
@@ -277,7 +279,7 @@ f.addEventListener("submit",async e=>{
     if(!ok)throw new Error(j.message||("HTTP "+r.status));
     f.style.display="none";document.getElementById("done").classList.add("on");window.scrollTo({top:0,behavior:"smooth"});
   }catch(err){
-    st.className="err";st.textContent="השליחה נכשלה. בדקו את החיבור לאינטרנט ונסו שוב. ("+err.message+")";
+    st.className="err";st.textContent="השליחה נכשלה, נסו שוב בעוד רגע. ("+err.message+")";
     btn.disabled=false;
   }
 });
