@@ -97,7 +97,7 @@ details.read summary{cursor:pointer;color:var(--acc2);font-weight:500;padding:6p
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
 label.f{display:block;font-weight:500;font-size:15px;margin-bottom:5px}
-.req::after{content:" *";color:var(--err)}
+
 input[type=text],input[type=date],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:9px;padding:10px 12px;min-height:44px}
 textarea{min-height:92px;resize:vertical}
 input:focus-visible,textarea:focus-visible,.opt input:focus-visible+span{outline:3px solid color-mix(in srgb,var(--acc2) 45%,transparent);outline-offset:1px;border-color:var(--acc2)}
@@ -108,13 +108,13 @@ input:focus-visible,textarea:focus-visible,.opt input:focus-visible+span{outline
 <section class="sec">
   <h2>חלק ב׳ – פרטי העובד</h2>
   <div class="grid">
-    <div class="fld"><label class="f req" for="name">שם העובד</label><input type="text" id="name" name="שם העובד" required autocomplete="name"><div class="msg"></div></div>
-    <div class="fld"><label class="f req" for="tz">תעודת זהות</label><input type="text" id="tz" name="תעודת זהות" required inputmode="numeric" maxlength="9" data-tz><div class="msg"></div></div>
-    <div class="fld"><label class="f req" for="role">תפקיד</label><input type="text" id="role" name="תפקיד" required><div class="msg"></div></div>
-    <div class="fld"><label class="f req" for="dept">מחלקה / אתר</label><input type="text" id="dept" name="מחלקה / אתר" required><div class="msg"></div></div>
-    <div class="fld"><label class="f req" for="mgr">מנהל ישיר</label><input type="text" id="mgr" name="מנהל ישיר" required><div class="msg"></div></div>
-    <div class="fld"><label class="f req" for="start">תאריך תחילת עבודה</label><input type="date" id="start" name="תאריך תחילת עבודה" required><div class="msg"></div></div>
-    <div class="fld"><label class="f req" for="idate">תאריך הריאיון</label><input type="date" id="idate" name="תאריך הריאיון" required><div class="msg"></div></div>
+    <div class="fld"><label class="f req" for="name">שם העובד</label><input type="text" id="name" name="שם העובד" autocomplete="name"><div class="msg"></div></div>
+    <div class="fld"><label class="f req" for="tz">תעודת זהות</label><input type="text" id="tz" name="תעודת זהות" inputmode="numeric"><div class="msg"></div></div>
+    <div class="fld"><label class="f req" for="role">תפקיד</label><input type="text" id="role" name="תפקיד"><div class="msg"></div></div>
+    <div class="fld"><label class="f req" for="dept">מחלקה / אתר</label><input type="text" id="dept" name="מחלקה / אתר"><div class="msg"></div></div>
+    <div class="fld"><label class="f req" for="mgr">מנהל ישיר</label><input type="text" id="mgr" name="מנהל ישיר"><div class="msg"></div></div>
+    <div class="fld"><label class="f req" for="start">תאריך תחילת עבודה</label><input type="date" id="start" name="תאריך תחילת עבודה"><div class="msg"></div></div>
+    <div class="fld"><label class="f req" for="idate">תאריך הריאיון</label><input type="date" id="idate" name="תאריך הריאיון"><div class="msg"></div></div>
   </div>
 </section>
 
@@ -198,7 +198,7 @@ const radio=(nm,v)=>`<label class="opt"><input type="radio" name="${esc(nm)}" va
 const block=(q,i,prefix,req)=>{
   const id="q"+prefix+i, nm=prefix?q.t:`${i+1}. ${q.t}`;
   const n=prefix?"":`<span class="num">${i+1}</span>`;
-  if(q.k==="text")return `<div class="q fld"><label class="f ${req&&!q.opt?"req":""}" for="${id}">${n}<span>${esc(q.t)}</span></label><textarea id="${id}" name="${esc(nm)}" ${req&&!q.opt?"required":""}></textarea><div class="msg"></div></div>`;
+  if(q.k==="text")return `<div class="q fld"><label class="f ${req&&!q.opt?"req":""}" for="${id}">${n}<span>${esc(q.t)}</span></label><textarea id="${id}" name="${esc(nm)}" ></textarea><div class="msg"></div></div>`;
   const yes=q.k==="yesno"?radio(nm,"כן")+radio(nm,"לא"):radio(nm,"לא")+radio(nm,"כן");
   const more=q.k==="yn"?`<div class="more"><label class="f req" for="${id}">פרט:</label><textarea id="${id}" name="${esc(nm)} – פירוט"></textarea></div>`:"";
   return `<div class="q fld" data-yn="${q.k==="yn"?1:0}" data-req="${req?1:0}"><div class="f ${req?"req":""}">${n}<span>${esc(q.t)}</span></div><div class="opts">${yes}</div>${more}<div class="msg"></div></div>`;
@@ -216,11 +216,11 @@ f.addEventListener("change",e=>{
   const fld=e.target.closest(".fld");if(fld){fld.classList.remove("bad");fld.querySelector(".msg").textContent=""}
 });
 f.addEventListener("input",e=>{const fld=e.target.closest(".fld");if(fld&&fld.classList.contains("bad")){fld.classList.remove("bad");fld.querySelector(".msg").textContent=""}});
-document.getElementById("tz").addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,9)});
+
 
 const validTz=v=>{if(!/^\d{5,9}$/.test(v))return false;v=v.padStart(9,"0");let s=0;for(let i=0;i<9;i++){let d=+v[i]*((i%2)+1);s+=d>9?d-9:d}return s%10===0};
 
-function validate(){
+function validate(){return true;
   let first=null;
   const fail=(fld,txt)=>{fld.classList.add("bad");fld.querySelector(".msg").textContent=txt;if(!first)first=fld};
   f.querySelectorAll(".fld").forEach(fld=>{fld.classList.remove("bad");const m=fld.querySelector(".msg");if(m)m.textContent=""});
