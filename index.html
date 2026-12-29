@@ -20,6 +20,7 @@
 /* הגדרות: כתובת המייל שאליה יגיעו הטפסים */
 const CONFIG = {
   EMAIL: "markf@ken-hator.com",
+  GAS_URL: "",
   WEB3FORMS_KEY: "",
   COMPANY: "קן התור"
 };
@@ -345,6 +346,22 @@ async function buildDocx(){
   zip.file("word/document.xml",xml);
   return zip.generateAsync({type:"blob",mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",compression:"DEFLATE"});
 }
+
+const toB64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=()=>no(r.error);r.readAsDataURL(blob)});
+async function sendGoogle(form,blob,fname,subject,fields,message){
+  const body={form,subject,fields,message,file:blob?{name:fname,mime:blob.type,data:await toB64(blob)}:null};
+  let lastErr;
+  for(let attempt=0;attempt<2;attempt++){
+    try{
+      const r=await fetch(CONFIG.GAS_URL,{method:"POST",body:JSON.stringify(body)});
+      const j=await r.json().catch(()=>({}));
+      if(j.ok)return true;
+      lastErr=new Error(j.error||("HTTP "+r.status));
+    }catch(e){lastErr=e}
+    await new Promise(r=>setTimeout(r,1500));
+  }
+  throw lastErr;
+}
 function postWithFile(blob,who){
   const fname=`ראיון קבט - ${who||"עובד חדש"}.docx`.replace(/[\\/:*?"<>|]/g,"");
   const file=new File([blob],fname,{type:blob.type||"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
@@ -383,6 +400,15 @@ f.addEventListener("submit",async e=>{
   const body=w3?{access_key:CONFIG.WEB3FORMS_KEY,subject:subject.replace(/["״׳]/g,""),from_name:"טופס ראיון קבט"}:{_subject:subject.replace(/["״׳]/g,""),_template:"table",_captcha:"false"};
   for(const [k,v] of Object.entries({...data,...officer})){let c=clean(k)||"שדה",i=2;while(c in body)c=clean(k)+" "+(i++);body[c]=v}
   btn.disabled=true;st.textContent="מכין את הטופס ושולח…";
+  if(CONFIG.GAS_URL){
+    try{
+      const blob=await buildDocx();
+      const fname=`ראיון קבט - ${who||"עובד חדש"}.docx`.replace(/[\\/:*?"<>|]/g,"");
+      await sendGoogle("kabat",blob,fname,`ראיון קב״ט – עובד חדש: ${who||""}`,{"שם העובד":who||"—","תעודת זהות":val("tz")||"—","תפקיד":val("role")||"—"},"טופס ראיון קב״ט ממולא מצורף כקובץ Word.");
+      f.style.display="none";document.getElementById("done").classList.add("on");window.scrollTo({top:0,behavior:"smooth"});
+    }catch(err){st.className="err";st.textContent="השליחה נכשלה, נסו שוב בעוד רגע. ("+err.message+")";btn.disabled=false}
+    return;
+  }
   if(!w3&&!window.__noPdf){
     try{const blob=await buildDocx();postWithFile(blob,who);return}
     catch(err){console.warn("PDF path failed, falling back",err)}
